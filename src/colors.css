@@ -1,0 +1,65 @@
+:root {
+  /* TDesign web palette. Use the presentation tokens below for component styles. */
+  --td-brand-1: #f2f3ff;
+  --td-brand-2: #d9e1ff;
+  --td-brand-3: #b5c7ff;
+  --td-brand-4: #8eabff;
+  --td-brand-6: #366ef4;
+  --td-brand-7: #0052d9;
+  --td-brand-8: #003cab;
+  --td-brand-10: #001a57;
+  --td-dark-brand-1: #1b2f51;
+  --td-dark-brand-2: #173463;
+  --td-dark-brand-8: #4582e6;
+  --td-dark-brand-10: #96bbf8;
+  --td-gray-1: #f3f3f3;
+  --td-gray-3: #e8e8e8;
+  --td-gray-5: #c6c6c6;
+  --td-gray-9: #5e5e5e;
+  --td-gray-10: #4b4b4b;
+  --td-gray-12: #2c2c2c;
+  --td-gray-13: #242424;
+  --td-gray-14: #181818;
+
+  --paper: #fff;
+  --chrome-bg: color-mix(in srgb, var(--td-gray-14) 58%, black);
+  --chrome-panel: var(--td-gray-14);
+  --chrome-item: var(--td-gray-13);
+  --chrome-hover: var(--td-dark-brand-1);
+  --chrome-stroke: var(--td-gray-12);
+  --chrome-ink: var(--td-gray-1);
+  --chrome-muted: var(--td-gray-5);
+  --chrome-accent: var(--td-dark-brand-10);
+  --chrome-faint: var(--td-gray-9);
+  --focus-ring: var(--td-dark-brand-8);
+}
+
+.stage {
+  --surface: var(--td-gray-1);
+  --ink: var(--td-gray-14);
+  --muted: var(--td-gray-10);
+  --panel: var(--paper);
+  --stroke: var(--td-gray-3);
+  --accent: var(--td-brand-7);
+  --accent-panel: var(--td-brand-1);
+  --accent-stroke: var(--td-brand-2);
+  --link: var(--td-brand-8);
+  --focus-ring: var(--td-brand-7);
+}
+
+.stage[data-theme='dark'] {
+  --surface: color-mix(in srgb, var(--td-dark-brand-1) 45%, black);
+  --ink: var(--td-gray-1);
+  --muted: var(--td-gray-5);
+  --panel: color-mix(in srgb, var(--td-dark-brand-1) 42%, var(--surface));
+  --stroke: color-mix(in srgb, var(--td-dark-brand-10) 26%, var(--panel));
+  --accent: var(--td-dark-brand-10);
+  --accent-panel: var(--td-dark-brand-1);
+  --accent-stroke: color-mix(
+    in srgb,
+    var(--td-dark-brand-8) 60%,
+    var(--accent-panel)
+  );
+  --link: var(--accent);
+  --focus-ring: var(--td-dark-brand-10);
+}
