@@ -4,7 +4,7 @@ export const notes = {
   cover: {
     timing: '0:00–0:25',
     paragraphs: [
-      'Good morning, everyone. Today we’re presenting Forking the RANDAO: Manipulating Ethereum’s Distributed Randomness Beacon, a paper by Ábel Nagy and colleagues, published at ACM CCS in 2025.',
+      'Good evening, everyone. Today we’re presenting Forking the RANDAO: Manipulating Ethereum’s Distributed Randomness Beacon, a paper by Ábel Nagy and colleagues, published at ACM CCS in 2025.',
     ],
   },
   'speaker-1': {
@@ -22,18 +22,6 @@ export const notes = {
       'About 30 percent is a reasonable baseline. Over many rounds, we expect the pool’s share of proposal opportunities to be roughly in line with its share of the stake.',
       '[Reveal the question at the bottom of the slide.]',
       'Can a staking pool influence the lottery? Imagine the pool still holds 30 percent of the stake, but it can shift the future schedule in its favor. That is the possibility this paper examines.',
-    ],
-  },
-  'speaker-2': {
-    timing: '10:00',
-    paragraphs: [
-      '[Pause here for the handoff, then advance to the chain reorganization diagram.]',
-    ],
-  },
-  'speaker-3': {
-    timing: '20:00',
-    paragraphs: [
-      '[Pause here for the handoff, then advance to the mainnet study.]',
     ],
   },
   slots: {
@@ -74,37 +62,65 @@ export const notes = {
     ],
   },
   reorg: {
-    timing: '10:00–12:30',
+    timing: '10:00–11:15',
     paragraphs: [
-      'Thanks. Let’s start with a block that has already been published. Users have seen it, and for a short time their view of the chain includes that block. Then the network adopts a competing branch. The previously published block is now outside the canonical chain. This change is called a chain reorganization, or a reorg.',
-      '[Point to the shared parent and the original branch. Advance once to move the “Canonical chain” label to the competing branch.]',
-      'Look at the highlighted block. Before the reorg, it contributes to the RANDAO mix. After the reorg, the chain the network adopts excludes it, so its contribution is left out. This can change the seed used for future proposer selection.',
+      'Thanks. Start at block A. Blocks B and C both build on A. At first the network follows A, then B. B has already been published and users can see its transactions on the chain.',
+      '[Trace A to B. Advance once, then trace A to C as the “Canonical chain” label moves.]',
+      'Now the network follows A, then C. A stays in place, and B is outside the chain the network follows. This switch is a chain reorganization, or reorg. Let’s see what it changes for RANDAO.',
+    ],
+  },
+  'reorg-seed': {
+    timing: '11:15–12:30',
+    paragraphs: [
+      '[Point to A and B on the left.]',
+      'In this simplified example, we combine the contributions from A and B using XOR.',
+      '[Advance once. Let B slide out and C slide in.]',
+      'After the reorg, C contributes in B’s place.',
+      '[Advance again to show the table. Point across A’s row, then compare B and C.]',
+      'A contributes in both cases. B contributes before the reorg, and C contributes after it.',
+      '[Advance once more to reveal the takeaway.]',
+      'That change in the mix can change the seed used for future proposer selection.',
       'The authors study when a pool might deliberately cause a short reorganization for that benefit. They call this RANDAO forking. Two conditions matter for their analysis. The pool needs enough influence for a competing branch to become canonical, and the relevant slots have to be assigned in a way that gives the pool the opportunity to act. The paper focuses on slots close to an epoch boundary, where a short reorg can change which contributions are included for that epoch.',
-      '[Advance again to reveal the effects on RANDAO and recent transactions.]',
-      'There’s also a consequence for users. Some of them may have seen their transactions included in the dropped block. A reorg can make those transactions disappear from the current chain view until they are included again. So the same event can affect both future proposer selection and the reliability of recent transaction inclusion.',
+      'There’s also a consequence for users. They may have seen their transactions in B. After the reorg, those transactions may disappear from the canonical chain until they are included again.',
     ],
   },
   model: {
-    timing: '12:30–15:00',
+    timing: '12:30–14:00',
     paragraphs: [
-      'Knowing that a reorg can change the seed still leaves an economic question. How often is the alternative worth taking, and what is the long-term effect of making these decisions repeatedly?',
+      'We’ve seen how a reorg can change the seed. The next question is how the authors estimate the long-term effect when a pool faces these choices repeatedly.',
       'The authors use a Markov decision process, or MDP. You can read the diagram as a sequence of four questions.',
-      '[Reveal one box at a time.]',
+      '[State is visible first. Reveal Action, Transition, and Reward in order.]',
       'First, what situation is the pool in? For example, which relevant slots belong to the pool, and which belong to honest validators? That’s the state.',
       'Second, what can the pool choose to do? It can follow the normal protocol, and in some situations it has other available choices. That’s the action.',
       'Third, what could happen next? Different choices can lead to different seeds and different future proposer schedules. The model accounts for the probabilities of those outcomes. Those are the transitions.',
       'Fourth, what does the pool gain or give up? The paper measures the benefit in blocks, accounting for proposal opportunities the pool sacrifices along the way. That’s the reward.',
-      'The MDP compares choices across many epochs. A favorable future schedule is valuable partly because it gives the pool more blocks to propose. It can also put the pool in a better position to influence randomness again later. That feedback is one reason the authors model a sequence of decisions instead of measuring the effect of a single reorg.',
+    ],
+  },
+  'model-epochs': {
+    timing: '14:00–15:00',
+    paragraphs: [
+      'The first two steps show a decision and one way it can affect the future. A different seed can give the pool a different set of proposal slots.',
+      '[Reveal the final step and the caption.]',
+      'A favorable future schedule is valuable partly because it gives the pool more blocks to propose. The schedule also affects what choices are available later. That feedback is why the MDP compares decisions across many epochs and counts both gains and sacrificed opportunities.',
+      'The model gives us an estimate of the long-term share of proposal slots. Let’s see how to read that estimate in Table 2.',
+    ],
+  },
+  'result-example': {
+    timing: '15:00–16:30',
+    paragraphs: [
+      '[Start with the 30% row. Reveal each baseline comparison as you explain it.]',
+      'Let’s read just one row first. The first number, 30 percent, is how much stake the pool holds. The next two numbers are the estimated shares of proposal slots under different strategies.',
+      'With selfish mixing alone, the pool gets about 31.45 percent. When the model lets the pool use forking as well, that rises to about 32.84 percent.',
+      '[Reveal the gain from adding forking.]',
+      'To see how much forking adds, compare 32.84 with 31.45. The difference is about 1.39 percentage points.',
+      '[Reveal the combined gain over stake.]',
+      'To measure the gain over the stake-proportional baseline, compare 32.84 with 30. That gives about 2.84 percentage points. Both comparisons use the same pool, but they answer different questions.',
     ],
   },
   results: {
-    timing: '15:00–18:00',
+    timing: '16:30–18:00',
     paragraphs: [
-      '[Show the three Ethereum columns below. Start with only the 30% row highlighted.]',
-      'Let’s read just one row first. The first number, 30 percent, is how much stake the pool holds. The next two numbers are the estimated shares of proposal slots under different strategies.',
-      'With selfish mixing alone, the pool gets about 31.45 percent. When the model lets the pool use forking as well, that rises to about 32.84 percent.',
-      '[Pause, then point to the two strategy columns.]',
-      'To see how much forking adds, compare 32.84 with 31.45. The difference is about 1.39 percentage points. To see the combined gain over the simple stake-proportional baseline, compare 32.84 with 30. That gives about 2.84 percentage points. Both comparisons use the same pool, but they answer different questions.',
+      '[Point to the last column. It uses the first comparison from the previous slide.]',
       'Now look at the other two rows. At 20 percent stake, adding forking raises the modeled share by about 0.28 percentage points. At 40 percent stake, it raises the share by about 4.87 percentage points. So in these examples, the larger pool gains considerably more from adding forking.',
       'That is the main result I’d take from the table. The authors’ model suggests that the value of having forking available grows with stake. A large pool can receive a share of proposal slots that is meaningfully higher than its share of the stake.',
     ],
@@ -115,7 +131,7 @@ export const notes = {
       'There are two details that matter when we interpret these numbers.',
       'First, the authors evaluate a limited set of slot patterns around epoch boundaries. They focus on this part of the schedule because it matters for RANDAO and because including more possible patterns makes the model much larger. The results quantify the strategies the authors were able to evaluate.',
       'Second, the model values proposal slots equally. This gives the authors a common unit for comparing strategies. On mainnet, the value of a block can vary with transaction fees and other opportunities. So we should report the result in the same unit as the paper: a share of proposal slots.',
-      '[Return briefly to the 30% row.]',
+      '[Point to the 30% example in the caption.]',
       'Here is the result in one sentence. In the model, allowing a pool with 30 percent of the stake to use forking as well as selfish mixing increases its estimated share of proposal slots from about 31.45 to 32.84 percent.',
       'The modeling tells us what a strategic pool could gain under these assumptions. We can now ask whether real pools appear to have behaved this way.',
       'Handoff',

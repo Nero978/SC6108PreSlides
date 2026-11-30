@@ -86,7 +86,41 @@ export function startCoverIdle(stage) {
   }, stage)
 }
 
+function animateReorgRevealSwap(stage) {
+  const before = stage.querySelector('.reorg-mix-before')
+  const after = stage.querySelector('.reorg-mix-after')
+  const timeline = gsap.timeline()
+
+  timeline.fromTo(
+    before,
+    { xPercent: 0, visibility: 'visible' },
+    {
+      xPercent: 104,
+      duration: 0.32,
+      ease: 'power2.in',
+      clearProps: 'transform,visibility',
+    },
+  )
+  timeline.fromTo(
+    after,
+    { xPercent: 104 },
+    {
+      xPercent: 0,
+      duration: 0.45,
+      ease: 'power3.out',
+      immediateRender: true,
+      clearProps: 'transform',
+    },
+  )
+
+  return timeline
+}
+
 export function createSlideMotion(stage, slideId, entering, step, lastStep) {
+  if (slideId === 'reorg-seed' && !entering && lastStep === 0 && step === 1) {
+    return animateReorgRevealSwap(stage)
+  }
+
   const visible = (selector, scope = stage) =>
     [...scope.querySelectorAll(selector)].filter(
       (node) => !node.closest('.pending-reveal'),
@@ -244,7 +278,6 @@ export function createSlideMotion(stage, slideId, entering, step, lastStep) {
   } else if (slideId === 'reorg') {
     draw('.reorg-stem, .reorg-route', 0.16, 0.38)
     build('.reorg-node', 0.08, 0.42, 0.09)
-    lift('.reorg-effect', 0.1, 9, 0.12)
     if (!entering && step === 1) {
       const original = stage.querySelector('.reorg-original')
       const alternative = stage.querySelector('.reorg-alternative')
@@ -267,11 +300,14 @@ export function createSlideMotion(stage, slideId, entering, step, lastStep) {
         0.14,
       )
     }
+  } else if (slideId === 'reorg-seed') {
+    lift('.reorg-mix-table tr', 0.08, 9, 0.075)
+    mask('.reorg-mix-takeaway', 0.04)
   } else if (slideId === 'model') {
     build('.model-card-mark', 0.08)
     lift('.model-card h2, .model-card p', 0.16, 7, 0.08)
-  } else if (slideId === 'results') {
-    mask('.result-callout strong', 0.16)
+  } else if (slideId === 'result-example' || slideId === 'results') {
+    mask('.result-comparison strong', 0.16)
     motion(
       timeline,
       select('.results-table tbody tr > *'),

@@ -23,16 +23,22 @@ export const speakers = [
   {
     number: 2,
     name: 'Zihao Liu',
-    topic: 'RANDAO forking and the decision model',
+    topic: 'RANDAO forking and its modeled impact',
     time: '10–20 min',
     artwork: 'branch',
     agenda: [
-      { title: 'Chain reorganization', detail: 'How a reorg changes the seed' },
+      {
+        title: 'Reorgs and RANDAO Forking',
+        detail: 'How switching branches can change the seed',
+      },
       {
         title: 'Decision model',
-        detail: 'How the authors estimate long-term gains',
+        detail: 'Why the authors model choices across epochs',
       },
-      { title: 'Table 2', detail: 'How much does forking add?' },
+      {
+        title: 'Results and interpretation',
+        detail: 'How to read Table 2 and what its estimates assume',
+      },
     ],
   },
   {
@@ -102,30 +108,51 @@ export const slides = [
   speakerSlide(speakers[1]),
   {
     id: 'reorg',
-    title: 'How a reorganization changes the seed',
-    section: 'Forking and the model',
+    title: 'What happens in a reorg?',
+    section: 'Reorgs and RANDAO Forking',
     source: 'Paper §3',
     theme: 'dark',
-    steps: 2,
+    steps: 1,
+  },
+  {
+    id: 'reorg-seed',
+    title: 'Why does the seed change?',
+    section: 'Reorgs and RANDAO Forking',
+    source: 'Paper §3',
+    steps: 3,
   },
   {
     id: 'model',
-    title: 'What does the decision model capture?',
-    section: 'Forking and the model',
+    title: 'What does the model track?',
+    section: 'Decision model',
     source: 'Paper §§3–4',
     steps: 3,
   },
   {
-    id: 'results',
-    title: 'How much does forking add?',
-    section: 'Forking and the model',
-    source: 'Paper Table 2 · Selected rows, rounded',
+    id: 'model-epochs',
+    title: 'Why look across multiple epochs?',
+    section: 'Decision model',
+    source: 'Paper §§3–4',
+    steps: 1,
+  },
+  {
+    id: 'result-example',
+    title: 'How do we read the 30% row?',
+    section: 'Results and interpretation',
+    source: 'Paper Table 2 · Selected row, rounded',
     steps: 2,
   },
   {
+    id: 'results',
+    title: 'How does the gain vary with stake?',
+    section: 'Results and interpretation',
+    source: 'Paper Table 2 · Selected rows, rounded',
+    steps: 0,
+  },
+  {
     id: 'limits',
-    title: 'What the numbers mean',
-    section: 'Forking and the model',
+    title: 'What do the estimates assume?',
+    section: 'Results and interpretation',
     source: 'Paper §4.4 and §8',
     steps: 0,
   },
@@ -163,9 +190,9 @@ export const slides = [
 ]
 
 export const results = [
-  { stake: '20%', mixing: '20.68%', combined: '20.96%' },
-  { stake: '30%', mixing: '31.45%', combined: '32.84%' },
-  { stake: '40%', mixing: '42.62%', combined: '47.49%' },
+  { stake: 20, mixing: 20.68, combined: 20.96 },
+  { stake: 30, mixing: 31.45, combined: 32.84 },
+  { stake: 40, mixing: 42.62, combined: 47.49 },
 ]
 
 export const modelParts = [
