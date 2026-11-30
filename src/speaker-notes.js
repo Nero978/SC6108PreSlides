@@ -4,7 +4,7 @@ export const notes = {
   cover: {
     timing: '0:00–0:25',
     paragraphs: [
-      'Good evening, everyone. Today we’re presenting Forking the RANDAO: Manipulating Ethereum’s Distributed Randomness Beacon, a paper by Ábel Nagy and colleagues, published at ACM CCS in 2025.',
+      'Good morning, everyone. Today we’re presenting Forking the RANDAO: Manipulating Ethereum’s Distributed Randomness Beacon, a paper by Ábel Nagy and colleagues, published at ACM CCS in 2025.',
     ],
   },
   'speaker-1': {
@@ -125,44 +125,46 @@ export const notes = {
   mainnet: {
     timing: '20:00–22:30',
     paragraphs: [
-      'Thanks. The authors study Ethereum mainnet data from September 2022 to October 2024. They use public data to identify block proposers, group validators by staking entity where possible, and examine missed slots near epoch boundaries. They also look at reorganizations that could have affected RANDAO.',
-      'A missed slot on its own is ambiguous. A validator could have intentionally withheld a block. It could also have had a connectivity or operational problem. A reorg is ambiguous too. For example, a late block can end up outside the canonical chain.',
-      'So the authors look for a pattern across many observations. If a pool is systematically withholding blocks to improve its future schedule, we might expect it to receive unusually many future slots in the cases where it misses a tail slot. The authors compare the observed outcomes with what they would expect from the pools’ stake shares.',
-      '[Show “Observed proposal slots” and “Expected proposal slots” side by side.]',
-      'For example, in the missed-tail-slot test reported in Table 5, Lido received 746 future slots across the relevant observations, compared with about 752 expected. The resulting p-value was about 0.61. The test did not find evidence of an excess of proposal slots in those observations. That gives us some context for interpreting individual cases.',
+      'Thanks. Now let’s look at real data. The authors studied Ethereum mainnet from September 2022 to October 2024. They used public data to see who proposed each block, and they grouped validators by staking pool where they could. Then they looked at missed slots near the end of each epoch, and at reorgs that could have changed RANDAO.',
+      'One missed slot does not tell us much. A pool may have held back a block on purpose. Or its node may simply have gone offline. A reorg is the same. A block that arrives late can drop out of the chain by accident.',
+      'So the authors looked for a pattern across many cases. If a pool often skips a slot on purpose to get a better schedule, then after those skips it should get more future slots than normal. So the authors compared the slots each pool really got with the slots its stake would predict.',
+      '[Advance once to reveal Lido’s test: 746 observed vs. ≈752 expected, p ≈ 0.61.]',
+      'Here is one example from Table 5. After missing a slot at the end of an epoch, Lido got 746 future slots. Based on its stake, we would expect about 752. So Lido got slightly fewer, not more. The p-value was about 0.61, which means this gap is easy to explain by chance. In short, this test found no sign that Lido got extra slots. Let’s keep that in mind as we look at two single cases.',
     ],
   },
   lido: {
     timing: '22:30–25:00',
     paragraphs: [
-      '[Show “Actual chain after reorg: 8 slots” and “Reconstructed chain without reorg: 7 slots.”]',
-      'The authors identified two reorganizations involving Lido that were favorable to it. In each case, the proposer schedule derived from the actual chain gave Lido eight slots in the affected future epoch.',
-      'The authors then asked a counterfactual question. What schedule would RANDAO have produced if the original block had stayed on the canonical chain? They reconstructed that alternative and obtained seven slots for Lido in each case.',
-      'That leaves us with eight versus seven, twice. The comparison shows how much the reorganization changed Lido’s future schedule in those examples. It makes the paper’s mechanism concrete. A difference in which block ended up on the chain translated into a difference in who got to propose later.',
+      '[The observed-chain card with 8 slots is already on screen.]',
+      'The authors found two reorgs that helped Lido. In both cases, the real chain gave Lido eight slots in a later epoch.',
+      '[Advance once to reveal the reconstructed-chain card with 7 slots.]',
+      'Then they asked a what-if question. What if the dropped block had stayed on the chain? They worked out the schedule for that case, and Lido would have had seven slots each time.',
+      'So it is eight versus seven, two times. This makes the idea concrete. A change in which block stayed on the chain changed who got to propose later.',
       '[Pause and point to the two numbers.]',
-      'What we can infer about intent is more limited. The chain data shows the outcome, and the authors can calculate what would have happened under an alternative chain. Establishing that someone chose the reorganization for the purpose of influencing RANDAO takes additional evidence.',
-      'Our summary of the mainnet findings is that the two reorganizations were favorable to Lido, and the study found no statistically significant evidence of systematic RANDAO manipulation in the data it examined.',
+      '[Advance again to reveal the caption on intent.]',
+      'But we have to be careful about intent. The data shows what happened, and the authors can work out what would have happened otherwise. But it cannot tell us why it happened. To say that someone caused the reorg on purpose to change RANDAO, we would need more evidence.',
+      'So, to sum up the mainnet part: the two reorgs helped Lido, but the study found no statistically significant evidence that anyone was manipulating RANDAO on a regular basis.',
     ],
   },
   defenses: {
     timing: '25:00–27:30',
     paragraphs: [
-      'The paper discusses two broad directions. One is to make manipulation harder within the existing protocol. For example, the authors discuss longer epochs and changes to the rules that influence short reorganizations. These changes aim to reduce opportunities for manipulation.',
-      'The other direction is to redesign how the randomness is produced. One candidate the paper discusses is a verifiable delay function, or VDF. The basic idea is to make the final output take time to compute. If the output only becomes available after contributions have been committed, validators have less ability to choose whether to contribute based on the result they would get. The same idea creates a practical challenge. Ethereum needs to generate and use randomness on a tight schedule, and computing the output has hardware and timing costs.',
-      'The paper also discusses weighted threshold verifiable random functions. The main question there is whether the protocol can scale to Ethereum’s very large validator set.',
-      '[Point back to the seed diagram from Speaker 1.]',
-      'These proposals reflect the design problem the paper identifies. Ethereum needs a seed quickly, and it needs the seed to be hard to bias. The way a protocol balances those requirements can affect who gets future opportunities to produce blocks.',
+      'So how can Ethereum lower this risk? The paper gives two main ideas. The first is to make cheating harder with small changes to today’s rules. For example, epochs could be longer, or the rules around short reorgs could change. Both give a pool fewer chances to cheat.',
+      '[Advance once to reveal “Redesign the beacon.”]',
+      'The second idea is to change how the random number is made. One option is a verifiable delay function, or VDF. The idea is simple: the final number takes a long time to compute. By the time anyone can see the result, everyone has already made their choice. So a pool cannot decide whether to publish based on the result. The problem is speed. Ethereum needs new random numbers all the time, and a VDF needs special hardware and extra time.',
+      'Another option is called a weighted threshold VRF. The main question here is whether it can work with Ethereum’s huge number of validators.',
+      'Think back to the seed diagram from the start of the talk. All these ideas try to solve the same problem. Ethereum needs a random number that is fast to make and hard to bend. How it balances these two goals decides who gets to propose blocks in the future.',
     ],
   },
   takeaway: {
     timing: '27:30–30:00',
     paragraphs: [
-      'Let’s return to the question we opened with. Can a staking pool influence Ethereum’s randomness to get more chances to propose blocks?',
-      'The paper shows a mechanism by which it can. RANDAO uses contributions from blocks on the canonical chain. If a short reorg changes which blocks survive, it can also change the seed used to select future proposers.',
-      'The model shows how large the effect can be under its assumptions. For a pool with 30 percent of the stake, adding forking to selfish mixing raises the estimated share of proposal slots from 31.45 to 32.84 percent. The gain from adding forking is larger for the bigger pools in the examples we showed.',
-      'The mainnet study gives us a separate finding. The authors identified two favorable reorganizations involving Lido, and they found no statistically significant evidence of systematic manipulation during the study period.',
+      'Let’s go back to our first question. Can a staking pool bend Ethereum’s randomness to get more chances to propose blocks?',
+      'The paper shows that it can. RANDAO only counts blocks on the main chain. If a short reorg changes which blocks stay, it also changes the random number that picks future proposers.',
+      'The model shows how big the effect can be. For a pool with 30 percent of the stake, adding forking to selfish mixing raises its share of slots from 31.45 to 32.84 percent. And in our examples, bigger pools gain more from forking.',
+      'The real data tells a different story. The authors found two reorgs that helped Lido, but no statistically significant evidence of regular manipulation during the study period.',
       '[Pause. Leave the relationship on screen as you say the final sentence.]',
-      'The broader takeaway is that the rules that decide which blocks stay on the chain today can influence who gets to produce blocks tomorrow. If we want to assess the fairness of Ethereum’s proposer selection, we need to consider both the randomness mechanism and the rules that determine the canonical chain.',
+      'So the big lesson is simple: the rules that decide which blocks stay on the chain today can decide who makes blocks tomorrow. To judge whether Ethereum is fair, we need to look at both the random number and the rules for the main chain.',
       'Thank you. We’re happy to take questions.',
     ],
   },
@@ -204,12 +206,12 @@ export const questions = [
     speaker: 3,
     question: 'Did the paper prove that Lido deliberately manipulated RANDAO?',
     answer:
-      'In each of the two cases, the reorganization increased Lido’s future allocation from seven slots to eight. That establishes how the allocation changed. The available observations were insufficient to establish deliberate manipulation.',
+      'No. In both cases, the reorg moved Lido from seven slots to eight. That shows what changed. But the data was not enough to show that Lido did it on purpose.',
   },
   {
     speaker: 3,
     question: 'What’s the biggest limitation of the paper?',
     answer:
-      'For the model, I’d point to the limited set of slot patterns and the assumption that every proposal slot has the same value. For the mainnet analysis, the hardest thing to infer from chain data is intent. The same observable outcome can arise from strategic behavior or from ordinary network conditions.',
+      'For the model, it only checks some slot patterns, and it treats every slot as worth the same. For the real data, the hardest part is intent. The same result can come from a planned attack or from normal network delays.',
   },
 ]
