@@ -974,6 +974,9 @@ summary:focus-visible {
   display: grid;
   gap: 1.45cqw;
 }
+.result-comparisons {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
 .result-comparison {
   display: grid;
   gap: 0.6cqw;

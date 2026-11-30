@@ -226,8 +226,19 @@ defineProps({
             </tr>
           </tbody>
         </table>
-        <div class="card-grid">
+        <div class="card-grid result-comparisons">
           <div class="result-comparison" v-bind="reveal(1)">
+            <h2>Gain from selfish mixing</h2>
+            <p>{{ example.mixing }}% − {{ example.stake }}%</p>
+            <strong
+              ><AnimatedNumber
+                :value="example.mixing - example.stake"
+                :decimals="2"
+                prefix="+"
+            /></strong>
+            <p>percentage points</p>
+          </div>
+          <div class="result-comparison" v-bind="reveal(2)">
             <h2>Gain from adding forking</h2>
             <p>{{ example.combined }}% − {{ example.mixing }}%</p>
             <strong
@@ -238,8 +249,8 @@ defineProps({
             /></strong>
             <p>percentage points</p>
           </div>
-          <div class="result-comparison" v-bind="reveal(2)">
-            <h2>Combined gain over stake baseline</h2>
+          <div class="result-comparison" v-bind="reveal(3)">
+            <h2>Combined gain over stake</h2>
             <p>{{ example.combined }}% − {{ example.stake }}%</p>
             <strong
               ><AnimatedNumber

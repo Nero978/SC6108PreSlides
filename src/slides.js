@@ -140,7 +140,7 @@ export const slides = [
     title: 'How do we read the 30% row?',
     section: 'Results and interpretation',
     source: 'Paper Table 2 · Selected row, rounded',
-    steps: 2,
+    steps: 3,
   },
   {
     id: 'results',
