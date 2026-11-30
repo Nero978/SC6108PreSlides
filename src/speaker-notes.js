@@ -4,7 +4,7 @@ export const notes = {
   cover: {
     timing: '0:00–0:25',
     paragraphs: [
-      'Good morning, everyone. Today we’re presenting Forking the RANDAO: Manipulating Ethereum’s Distributed Randomness Beacon, a paper by Ábel Nagy and colleagues, published at ACM CCS in 2025.',
+      'Good evening, everyone. Today we’re presenting Forking the RANDAO: Manipulating Ethereum’s Distributed Randomness Beacon, a paper by Ábel Nagy and colleagues, published at ACM CCS in 2025.',
     ],
   },
   'speaker-1': {

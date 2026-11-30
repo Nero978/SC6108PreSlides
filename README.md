@@ -2,6 +2,8 @@
 
 这是 NTU **SC6108 — Blockchain & Smart Contract Security** 课程的英文网页演示。我们用 web 幻灯片介绍论文 _Forking the RANDAO: Manipulating Ethereum’s Distributed Randomness Beacon_，从以太坊出块者选择讲到 RANDAO、链重组、模型结果与主网证据。 [论文原文（ACM CCS 2025）](https://doi.org/10.1145/3719027.3744852)
 
+在线 Slides：https://sc6108.nettedx.com
+
 ## 启动项目
 
 使用 **Node.js 24**。在项目根目录运行以下命令，然后打开终端显示的本地地址。
