@@ -1,10 +1,12 @@
 <script setup>
 import {
   ArrowRight,
+  CalendarDays,
   ChartColumnIncreasing,
   GitBranch,
   MousePointer2,
   ScanLine,
+  Shuffle,
 } from '@lucide/vue'
 import AnimatedNumber from './AnimatedNumber.vue'
 import { modelParts, results } from './slides.js'
@@ -85,39 +87,51 @@ defineProps({
             </div>
           </div>
         </div>
-        <table
-          class="results-table reorg-mix-table"
-          aria-label="Reveal inclusion before and after the reorg"
-          v-bind="reveal(2)"
-        >
-          <thead>
-            <tr>
-              <th scope="col">Block</th>
-              <th scope="col">Before the reorg</th>
-              <th scope="col">After the reorg</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row">A</th>
-              <td>Included</td>
-              <td>Included</td>
-            </tr>
-            <tr>
-              <th scope="row">B</th>
-              <td class="reorg-mix-included">Included</td>
-              <td>Excluded</td>
-            </tr>
-            <tr>
-              <th scope="row">C</th>
-              <td>Excluded</td>
-              <td class="reorg-mix-included">Included</td>
-            </tr>
-          </tbody>
-        </table>
+        <div v-bind="reveal(2)">
+          <table
+            class="results-table reorg-mix-table"
+            aria-label="Reveal inclusion before and after the reorg"
+          >
+            <thead>
+              <tr>
+                <th scope="col">Block</th>
+                <th scope="col">Before the reorg</th>
+                <th scope="col">After the reorg</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">A</th>
+                <td>Included</td>
+                <td>Included</td>
+              </tr>
+              <tr>
+                <th scope="row">B</th>
+                <td class="reorg-mix-included">Included</td>
+                <td>Excluded</td>
+              </tr>
+              <tr>
+                <th scope="row">C</th>
+                <td>Excluded</td>
+                <td class="reorg-mix-included">Included</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="reorg-mix-context">
+            <p>
+              <strong>RANDAO forking</strong> can change which reveals enter the
+              mix near an epoch boundary.
+            </p>
+            <p>
+              <strong>Transaction inclusion</strong> can change too.
+              Transactions from B may need to be included again.
+            </p>
+          </div>
+        </div>
       </div>
       <p class="reorg-mix-takeaway" v-bind="reveal(3)">
-        A different mix can produce a different seed.
+        A different mix can change the seed and who gets to propose future
+        blocks.
       </p>
     </div>
   </template>
@@ -125,8 +139,8 @@ defineProps({
   <template v-else-if="slideId === 'model'">
     <div class="slide-body split-layout" data-enter>
       <p class="deck-lede">
-        A Markov decision process compares choices and their effects across many
-        epochs.
+        A Markov decision process (MDP) compares choices and their effects
+        across many epochs.
       </p>
       <div class="model-grid">
         <div
@@ -151,29 +165,43 @@ defineProps({
       <p class="deck-lede">
         One epoch’s outcome can change the options available later.
       </p>
-      <ol
-        class="epoch-flow"
+      <div
+        class="epoch-transition"
+        role="group"
         aria-label="How the model connects decisions across epochs"
       >
-        <li class="epoch-stage">
-          <h2>Current decision</h2>
-          <p>
-            The model evaluates a choice given the current slot assignments.
+        <div class="panel epoch-period epoch-period--current">
+          <p class="card-label">Current epoch</p>
+          <h2 class="process-title">
+            <MousePointer2 aria-hidden="true" />
+            Decision
+          </h2>
+          <p class="epoch-detail">
+            A choice can change which reveals enter the mix.
           </p>
-        </li>
-        <li class="epoch-stage">
-          <ArrowRight aria-hidden="true" />
-          <h2>Future proposer schedule</h2>
-          <p>A different seed can change who gets proposal slots.</p>
-        </li>
-        <li class="epoch-stage" v-bind="reveal(1)">
-          <ArrowRight aria-hidden="true" />
-          <h2>Later decisions</h2>
-          <p>The new schedule changes which choices the model considers.</p>
-        </li>
-      </ol>
+        </div>
+        <div class="epoch-bridge">
+          <div class="epoch-seed">
+            <Shuffle aria-hidden="true" />
+            <span>RANDAO seed</span>
+          </div>
+          <span class="epoch-connector" aria-hidden="true"><ArrowRight /></span>
+        </div>
+        <div class="panel accent-panel epoch-period epoch-period--later">
+          <p class="card-label">Later epoch</p>
+          <h2 class="process-title">
+            <CalendarDays aria-hidden="true" />
+            Proposer schedule
+          </h2>
+          <p class="epoch-detail">The seed affects who gets proposal slots.</p>
+          <div class="epoch-state" v-bind="reveal(1)">
+            <ScanLine class="epoch-state-mark" aria-hidden="true" />
+            <p>The new schedule shapes the pool’s available choices.</p>
+          </div>
+        </div>
+      </div>
       <p class="slide-caption" v-bind="reveal(1)">
-        The model counts gains and sacrificed opportunities across many epochs.
+        The model counts gains and costs across many epochs.
       </p>
     </div>
   </template>

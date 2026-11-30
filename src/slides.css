@@ -792,35 +792,70 @@ summary:focus-visible {
   font-weight: 700;
 }
 
-.epoch-flow {
+.epoch-transition {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 4cqw;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  grid-template-columns: minmax(0, 1fr) 13.5cqw minmax(0, 1fr);
+  gap: 1.45cqw;
 }
-.epoch-stage {
-  position: relative;
-  padding-top: 1.35cqw;
-  border-top: 2px solid var(--accent-stroke);
+.epoch-period {
+  display: grid;
+  align-content: start;
+  gap: 0.95cqw;
+  padding: 2.1cqw;
 }
-.epoch-stage .lucide {
-  position: absolute;
-  top: 3.15cqw;
-  right: calc(100% + 0.85cqw);
-  width: 2.3cqw;
-  height: 2.3cqw;
-  color: var(--accent);
+.slide .epoch-period .card-label {
+  margin-bottom: 0.55cqw;
+  font-size: 1.25cqw;
 }
-.epoch-stage h2 {
-  margin-bottom: 0.65cqw;
-  color: var(--accent);
-  font-size: 2.2cqw;
+.epoch-period h2 {
+  gap: 0.8cqw;
+  font-size: 2.65cqw;
 }
-.epoch-stage p {
+.epoch-period h2 .lucide {
+  width: 2.15cqw;
+  height: 2.15cqw;
+}
+.slide .epoch-detail {
   color: var(--muted);
-  font-size: 1.6cqw;
+  font-size: 1.58cqw;
+}
+.epoch-bridge {
+  display: grid;
+  align-content: center;
+  gap: 0.6cqw;
+}
+.epoch-seed {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55cqw;
+  color: var(--accent);
+  font-size: 1.35cqw;
+  font-weight: 650;
+}
+.epoch-connector {
+  display: flex;
+  align-items: center;
+  height: 1.85cqw;
+}
+.epoch-connector::before {
+  flex: 1;
+  height: max(1px, 0.12cqw);
+  background: var(--accent-stroke);
+  content: '';
+}
+.epoch-state {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75cqw;
+  margin-top: 0.6cqw;
+  padding-top: 1.2cqw;
+  border-top: 1px solid var(--accent-stroke);
+  color: var(--accent);
+}
+.slide .epoch-state p {
+  font-size: 1.55cqw;
+  font-weight: 620;
 }
 .reorg-mix-layout {
   display: grid;
@@ -922,6 +957,18 @@ summary:focus-visible {
   background: var(--accent-panel);
   color: var(--accent);
   font-weight: 680;
+}
+.reorg-mix-context {
+  display: grid;
+  gap: 0.5cqw;
+  margin: 0.65cqw 0.9cqw 0;
+}
+.slide .reorg-mix-context p {
+  color: var(--muted);
+  font-size: 1.37cqw;
+}
+.reorg-mix-context strong {
+  color: var(--ink);
 }
 .result-example {
   display: grid;

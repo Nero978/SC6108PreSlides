@@ -302,10 +302,19 @@ export function createSlideMotion(stage, slideId, entering, step, lastStep) {
     }
   } else if (slideId === 'reorg-seed') {
     lift('.reorg-mix-table tr', 0.08, 9, 0.075)
+    lift('.reorg-mix-context p', 0.32, 6, 0.07)
     mask('.reorg-mix-takeaway', 0.04)
   } else if (slideId === 'model') {
     build('.model-card-mark', 0.08)
     lift('.model-card h2, .model-card p', 0.16, 7, 0.08)
+  } else if (slideId === 'model-epochs' && entering) {
+    lift('.epoch-period--current', 0.08, 9)
+    lift('.epoch-seed', '>', 6)
+    draw('.epoch-connector', '<0.06', 0.42)
+    lift('.epoch-period--later', '>', 9)
+  } else if (slideId === 'model-epochs') {
+    build('.epoch-state-mark', 0.08, 0.33)
+    lift('.epoch-state p', 0.14, 7)
   } else if (slideId === 'result-example' || slideId === 'results') {
     mask('.result-comparison strong', 0.16)
     motion(
