@@ -1,7 +1,7 @@
 export const speakers = [
   {
     number: 1,
-    name: 'Zihao Liu',
+    name: 'Zhaojun Liu',
     topic: 'How Ethereum uses RANDAO',
     time: '0–10 min',
     artwork: 'orbit',
@@ -22,7 +22,7 @@ export const speakers = [
   },
   {
     number: 2,
-    name: 'Zhaojun Liu',
+    name: 'Zihao Liu',
     topic: 'RANDAO forking and the decision model',
     time: '10–20 min',
     artwork: 'branch',

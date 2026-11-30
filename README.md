@@ -28,8 +28,8 @@ Notes 弹窗里的 **Previous / Next** 直接切换整页，幻灯片和讲稿�
 
 | 时间        | 讲者         | 内容                                | 页面文件                                             |
 | ----------- | ------------ | ----------------------------------- | ---------------------------------------------------- |
-| 00:00–10:00 | Zihao Liu    | RANDAO、出块者选择与 selfish mixing | [SpeakerOneSlides.vue](src/SpeakerOneSlides.vue)     |
-| 10:00–20:00 | Zhaojun Liu  | 链重组、决策模型与表 2              | [SpeakerTwoSlides.vue](src/SpeakerTwoSlides.vue)     |
+| 00:00–10:00 | Zhaojun Liu  | RANDAO、出块者选择与 selfish mixing | [SpeakerOneSlides.vue](src/SpeakerOneSlides.vue)     |
+| 10:00–20:00 | Zihao Liu    | 链重组、决策模型与表 2              | [SpeakerTwoSlides.vue](src/SpeakerTwoSlides.vue)     |
 | 20:00–30:00 | Runzhou Dong | 主网证据、局限与协议设计            | [SpeakerThreeSlides.vue](src/SpeakerThreeSlides.vue) |
 | 30:00–40:00 | 全体         | Q&A                                 | [SlideContent.vue](src/SlideContent.vue)             |
 
