@@ -138,6 +138,7 @@ function reveal(at) {
     v-else
     :slide-id="slide.id"
     :reveal="reveal"
+    v-bind="slide.id === 'slots' ? { step } : {}"
   />
 
   <p v-if="slide.source" class="slide-source">{{ slide.source }}</p>

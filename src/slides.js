@@ -8,15 +8,19 @@ export const speakers = [
     agenda: [
       {
         title: 'Proposer selection',
-        detail: 'Who gets to propose the next block?',
+        detail: 'How a pool’s stake affects its chances',
+      },
+      {
+        title: 'Slots and epochs',
+        detail: 'How Ethereum schedules block proposals',
       },
       {
         title: 'The RANDAO mix',
-        detail: 'How block contributions shape the seed',
+        detail: 'How blocks contribute to the random seed',
       },
       {
-        title: 'Selfish mixing',
-        detail: 'What changes when a block is withheld?',
+        title: 'Biasing the seed',
+        detail: 'The reward trade-off in selfish mixing',
       },
     ],
   },
@@ -80,30 +84,30 @@ export const slides = [
   {
     id: 'lottery',
     title: 'How often would your pool get to propose a block?',
-    section: 'RANDAO foundations',
-    steps: 2,
+    section: 'Proposer selection',
+    steps: 3,
   },
   {
     id: 'slots',
     title: 'From stake to proposal slots',
-    section: 'RANDAO foundations',
+    section: 'Slots and epochs',
     source: 'Paper §2',
-    steps: 0,
+    steps: 2,
   },
   {
     id: 'seed',
     title: 'Which blocks contribute to the seed?',
-    section: 'RANDAO foundations',
+    section: 'The RANDAO mix',
     source: 'Paper §2',
     steps: 2,
   },
   {
     id: 'mixing',
     title: 'Selfish mixing',
-    section: 'RANDAO foundations',
+    section: 'Biasing the seed',
     source: 'Paper §3.1',
     theme: 'dark',
-    steps: 1,
+    steps: 3,
   },
   speakerSlide(speakers[1]),
   {
