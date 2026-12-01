@@ -197,6 +197,7 @@ export function createSlideMotion(stage, slideId, entering, step, lastStep) {
       at,
     )
 
+  const revealingLotteryRequirements = slideId === 'lottery' && !entering && step === 2
   motion(
     timeline,
     targets,
@@ -205,7 +206,7 @@ export function createSlideMotion(stage, slideId, entering, step, lastStep) {
       opacity: 1,
       y: 0,
       duration: entering ? 0.38 : 0.34,
-      stagger: 0.055,
+      stagger: revealingLotteryRequirements ? 0.36 : 0.055,
     },
     0,
   )
