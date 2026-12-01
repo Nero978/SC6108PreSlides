@@ -52,11 +52,11 @@ export const speakers = [
     time: '20–30 min',
     artwork: 'bars',
     agenda: [
-      { title: 'Mainnet study', detail: 'What the authors tested' },
-      { title: 'Two Lido cases', detail: 'What the reorganizations tell us' },
+      { title: 'Real data', detail: 'Ethereum mainnet, 2022–2024' },
+      { title: 'Two Lido cases', detail: 'A reorg helped Lido, twice' },
       {
-        title: 'Protocol design',
-        detail: 'Ways to make the randomness harder to bias',
+        title: 'How to fix the problem',
+        detail: 'Small changes or a new way to make randomness',
       },
     ],
   },
