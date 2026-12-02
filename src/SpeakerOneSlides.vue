@@ -20,15 +20,12 @@ defineProps({
 <template>
   <!-- lottery · steps: 3 -->
   <template v-if="slideId === 'lottery'">
-    <div class="slide-body fill split-layout lottery-layout" data-enter>
-      <div class="card-grid grow">
+    <div class="slide-body split-layout lottery-layout" data-enter>
+      <div class="card-grid">
         <div class="panel feature-card">
           <span class="card-label">Your pool holds</span>
           <strong><AnimatedNumber :value="30" suffix="%" /></strong>
           <p>of Ethereum’s total stake</p>
-          <small class="card-note">
-            A successful proposal can earn rewards.
-          </small>
           <div class="lottery-share" aria-hidden="true">
             <span data-sweep></span>
           </div>
@@ -37,7 +34,6 @@ defineProps({
           <span class="card-label">Fair share</span>
           <strong><AnimatedNumber :value="30" prefix="≈" suffix="%" /></strong>
           <p>of proposal slots over time</p>
-          <small class="card-note">About 9.6 slots per epoch, on average.</small>
           <div class="lottery-share" aria-hidden="true">
             <span data-sweep></span>
           </div>
@@ -306,68 +302,52 @@ defineProps({
 }
 
 /* Lottery */
-.card-note {
-  display: block;
-  margin-top: 0.2rem;
-  font-size: 0.78rem;
-  line-height: 1.3;
-  opacity: 0.8;
+.lottery-layout {
+  flex: 1;
+  min-height: 0;
+  grid-template-rows: minmax(min-content, 1fr) auto auto;
+  gap: 1.4cqw;
+}
+.lottery-layout .feature-card {
+  gap: 0.5cqw;
+  padding: 1.25cqw 1.5cqw;
+}
+.lottery-layout .feature-card strong {
+  font-size: 6cqw;
+}
+.lottery-layout .lottery-share {
+  margin-top: 0.35cqw;
 }
 .requirement-row {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.6rem;
+  gap: 1.5cqw;
 }
 .requirement {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 0.15rem;
-  padding: 0.6rem 0.8rem;
+  gap: 0.45cqw;
+  padding: 1.25cqw 1.5cqw;
 }
 .requirement-heading {
   display: flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.8cqw;
 }
 .requirement strong {
-  font-size: 1rem;
+  font-size: 1.9cqw;
 }
 .requirement p {
   margin: 0;
-  font-size: 0.85rem;
+  font-size: 1.4cqw;
   line-height: 1.3;
   opacity: 0.85;
 }
 .req-icon {
   flex-shrink: 0;
-  width: 1.1rem;
-  height: 1.1rem;
+  width: 2.2cqw;
+  height: 2.2cqw;
   opacity: 0.85;
-}
-
-/* ===== Fill the slide height and scale text with the screen ===== */
-.fill {
-  flex: 1 1 auto;
-  display: flex;
-  flex-direction: column;
-  gap: clamp(0.5rem, 1.3vh, 0.9rem);
-  min-height: 46vh;
-}
-.grow {
-  flex: 1 1 auto;
-}
-.fill .card-note,
-.fill .requirement p {
-  font-size: clamp(0.84rem, 1.8vh, 1.05rem);
-  line-height: 1.45;
-}
-.fill .requirement strong { font-size: clamp(1rem, 2.1vh, 1.25rem); }
-.fill .requirement { padding: clamp(0.5rem, 1.4vh, 0.85rem) 0.9rem; }
-.fill .req-icon { width: clamp(1.1rem, 2.4vh, 1.5rem); height: clamp(1.1rem, 2.4vh, 1.5rem); }
-
-@media (max-height: 760px) {
-  .card-note { display: none; }
-  .fill { min-height: 0; }
 }
 </style>
